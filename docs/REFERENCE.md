@@ -50,7 +50,7 @@ and the rights-holder takedown procedure.
 
 ```bash
 pnpm install                                # 无 pnpm 时：cd tools/kg && npm install
-pnpm kg:lint                                # 图谱校验（11 条规则，0 error 方可通过）
+pnpm kg:lint                                # 图谱校验（24 条规则，0 error 方可通过）
 pnpm kg:test                                # 工具链单元测试
 pnpm kg:build                               # 编译 dist/graph.json + stats.json + manifest（SHA-256 校验和）
 pnpm kg:ask prereq 'concept:数学:无理数'      # 查概念先修传递闭包

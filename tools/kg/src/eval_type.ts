@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import type { LoadedGraph } from './load.js'
+import { appendFailureLog } from './eval_failure_log.js'
 
 export type ConceptType = '概念型' | '程序型' | '推理型' | '应用型' | '建模型'
 export const CONCEPT_TYPE_VALUES: readonly ConceptType[] = ['概念型', '程序型', '推理型', '应用型', '建模型']
@@ -98,5 +99,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (r.missing.length) bad = true
   // 门槛 85%：低于它说明判定者（LLM 或规则）不可用
   if (r.agreement !== null && r.agreement < 0.85) bad = true
+  const typeFailures = [
+    ...r.missing.map(x => ({ caseId: `missing:${x.id}`, failures: [`金标概念在图谱中不存在: ${x.title}`] })),
+    ...r.mismatch.map(m => ({ caseId: `mismatch:${m.item.id}`, failures: [`conceptType 不一致: 实际 ${m.actual}，金标 ${m.item.verdict}`] })),
+  ]
+  if (typeFailures.length) appendFailureLog(root, 'type', typeFailures)
   if (bad) process.exit(1)
 }

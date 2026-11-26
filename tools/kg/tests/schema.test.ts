@@ -7,7 +7,7 @@ import { loadOntology } from '../src/ontology.js'
 test('Concept 实体通过 schema', () => {
   const r = ConceptSchema.safeParse({
     id: 'concept:english:be-verb', type: 'Concept',
-    subject: 'english', title: 'be 动词',
+    subject: '英语', title: 'be 动词',
     explanation: 'am/is/are', sourceRef: 'content/x.md',
   })
   assert.ok(r.success, JSON.stringify(r.error))

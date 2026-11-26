@@ -59,6 +59,7 @@ export function parseItemsMd(text: string, file: string): ItemsDoc {
   }
 
   let mode: { type: string; cols: string[] } | null = null
+  const seenBlocks = new Set<string>()
 
   for (const line of body.split('\n')) {
     const secMatch = line.match(SECTION_RE)
@@ -70,7 +71,15 @@ export function parseItemsMd(text: string, file: string): ItemsDoc {
         throw new Error(`md 含已移除的 ## 习题 段（刷题层已裁撤）: ${file}`)
       }
       mode = TABLE_SECTIONS[name] ?? null
-      if (mode) doc.tables[mode.type] = doc.tables[mode.type] ?? []
+      if (mode) {
+        // 自动同步区块同类至多一个（写端 items_md.ts/ingest 与 sync-word-tables.py 均按此契约）；
+        // 重复叠加 = 2026-11 词表事故形态，解析端 fail-loud（与 ## 习题 抛错同性质）
+        if (seenBlocks.has(name)) {
+          throw new Error(`重复的词书区块 ## ${name}（自动同步区块同类至多一个）: ${file}`)
+        }
+        seenBlocks.add(name)
+        doc.tables[mode.type] = doc.tables[mode.type] ?? []
+      }
       continue
     }
     if (mode && line.startsWith('|')) {
@@ -104,7 +113,7 @@ export function entitiesFromItemsDoc(doc: ItemsDoc, rel: string): Entity[] {
 
 // ---- 写端（ingest 摄入用；区块追加到 section md 文末，不再写独立 items 文件 ----
 
-const RENDER_TABLE_SECTIONS: { key: string; zh: string; type: string; cols: string[] }[] = [
+export const RENDER_TABLE_SECTIONS: { key: string; zh: string; type: string; cols: string[] }[] = [
   { key: 'Word', zh: '单词', type: 'Word', cols: ['id', 'word', 'ipa', 'pos', 'meaning'] },
   { key: 'Phrase', zh: '短语', type: 'Phrase', cols: ['id', 'en', 'cn'] },
   { key: 'Sentence', zh: '句子', type: 'Sentence', cols: ['id', 'english', 'cn'] },

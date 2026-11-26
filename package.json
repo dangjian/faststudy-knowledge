@@ -25,7 +25,9 @@
     "kg:eval:type": "cd tools/kg && pnpm eval:type",
     "kg:eval:mastery": "cd tools/kg && pnpm eval:mastery",
     "kg:eval:strength": "cd tools/kg && pnpm eval:strength",
-    "kg:demo": "cd tools/kg && pnpm demo"
+    "kg:demo": "cd tools/kg && pnpm demo",
+    "kg:audit": "cd tools/kg && pnpm run audit",
+    "kg:stale": "cd tools/kg && pnpm stale"
   },
   "devDependencies": {
     "katex": "^0.19.1"

@@ -4,8 +4,38 @@ import { globSync } from 'glob'
 import { loadGraph } from './load.js'
 import type { LoadedGraph } from './load.js'
 import type { LintReport, LintFinding } from './schema/types.js'
-import { parseSupplement } from './items_md.js'
+import { parseSupplement, RENDER_TABLE_SECTIONS } from './items_md.js'
 import { normTitle } from './title_norm.js'
+
+// lint 规则注册表（单一事实源）：docs 口径对账（tests/docs_contracts.test.ts）以此为基准。
+// 编号 9/11 已随历史规则退役，编号不复用；新增规则追加表尾（现 rule 26 见 checkItemsBlockShape）。
+export interface LintRuleMeta { n: number; id: string; title: string }
+export const LINT_RULES: LintRuleMeta[] = [
+  { n: 1, id: 'schema', title: '实体/关系基础字段合法' },
+  { n: 2, id: 'relation-endpoint', title: '关系端点实体类型匹配' },
+  { n: 3, id: 'referential-integrity', title: '关系端点实体存在' },
+  { n: 4, id: 'cycle', title: '有向边 DAG 无环' },
+  { n: 5, id: 'ID-uniqueness', title: '实体 ID 唯一' },
+  { n: 6, id: 'ontology-drift', title: '类型在本体注册' },
+  { n: 7, id: 'orphan', title: '概念至少 1 条 covered_by' },
+  { n: 8, id: 'sourceRef', title: 'sourceRef 指向文件存在' },
+  { n: 10, id: 'layer-placement', title: '文件归属匹配 storage 分层' },
+  { n: 12, id: 'summary-height', title: 'explanation 一句话高度' },
+  { n: 13, id: 'confidence', title: 'confidence<0.7 需人工审核' },
+  { n: 14, id: 'prerequisite-downstream', title: '下游边方向检测' },
+  { n: 15, id: 'extension-provenance', title: 'EXT- 前缀与 origin 互锁' },
+  { n: 16, id: 'book-frontmatter-schema', title: '书级 front-matter 声明性校验' },
+  { n: 17, id: 'pageRange-required', title: '标准库节须有 pageRange' },
+  { n: 18, id: 'pageRange-bounds', title: '页码不得越出书本身' },
+  { n: 19, id: 'section-toc-agree', title: '重切节标题与目录快照一致' },
+  { n: 20, id: 'section-prose-min', title: '节正文最短门禁' },
+  { n: 21, id: 'book-index-required', title: '书级 index.md 必须存在' },
+  { n: 22, id: 'section-concept-min', title: '小学有正文节至少 1 概念' },
+  { n: 23, id: 'covered-by-anchor', title: '节级覆盖锚定门禁' },
+  { n: 24, id: 'prereq-review-tier', title: '先修边必须声明 reviewed 档位' },
+  { n: 25, id: 'section-concept-min-junior', title: '初中有正文节必须贡献概念' },
+  { n: 26, id: 'items-block-shape', title: '词书区块写端契约（列头一致/无真截断）' },
+]
 
 function finding(rule: string, level: LintFinding['level'], message: string, ref?: string): LintFinding {
   return { rule, level, message, ref }
@@ -493,6 +523,7 @@ export function lint(g: LoadedGraph, suspended?: Set<string>): LintReport {
   checkSectionConceptMinJunior(g, report)
   checkCoveredByAnchor(g, report)
   checkPrereqReviewTier(g, report)
+  checkItemsBlockShape(g, report)
   return report
 }
 
@@ -1002,6 +1033,60 @@ export function checkPrereqReviewTier(g: LoadedGraph, report: LintReport): void 
   if (missing.length > 10) {
     report.warnings.push(finding('prereq-review-tier', 'warning',
       `…等共 ${missing.length} 条 prerequisite 边缺 reviewed 档位`, 'prerequisite'))
+  }
+}
+
+// rule 26 items-block-shape（2026-11-25）：词书四类区块写端契约（B1 教训——自动同步区块的
+// 结构破坏必须 error 级，informational 拦不住事故）。重复同类区块已由 items_md.ts 解析端
+// fail-loud（Task 8）；此处拦「列头漂移」（下游字段静默丢失）与「真截断」（杂质行后同区块
+// 仍有表行——解析器静默丢弃其后数据）。块尾零截断注记（> uncertain 溯源尾注 / --- 分隔线）
+// 不报：实施期实证 26 处存量均为零截断（2026-11-25），只拦真截断。
+export function checkItemsBlockShape(g: LoadedGraph, report: LintReport): void {
+  const paths = [
+    ...globSync(resolve(g.rootDir, 'content/**/sections/*.md')),
+    ...globSync(resolve(g.rootDir, 'content/**/chapters/C*/index.md')),
+  ]
+  for (const file of paths.sort()) {
+    const rel = file.slice(g.rootDir.length + 1)
+    const { body } = parseSupplement(readFileSync(file, 'utf8'))
+    const lines = body.split('\n')
+    let mode: (typeof RENDER_TABLE_SECTIONS)[number] | null = null
+    let rowIdx = 0
+    let impurity = false   // 杂质行标记：其后同区块再见表行才是真截断（语义经 26 处存量实证细化）
+    for (const line of lines) {
+      const sec = line.match(/^## (.+)$/)
+      if (sec) {
+        mode = RENDER_TABLE_SECTIONS.find(b => b.zh === sec[1]!.trim()) ?? null
+        rowIdx = 0
+        impurity = false
+        continue
+      }
+      if (!mode) continue
+      if (line.startsWith('|')) {
+        if (impurity) {
+          // 杂质行后同区块仍见表行：解析器已静默丢弃其后表数据（items_md.ts:87-88 退出 mode）→ 真截断
+          report.errors.push(finding('items-block-shape', 'error',
+            `词书区块 ## ${mode.zh} 非表格内容行之后仍有表行（解析器静默丢弃其后数据）`, rel))
+          mode = null
+          impurity = false
+          continue
+        }
+        rowIdx++
+        if (rowIdx === 1) {
+          const cells = line.slice(1, -1).split(/(?<!\\)\|/).map(c => c.trim())
+          const ok = mode.cols.every((c, i) => cells[i] === c)
+          if (!ok) {
+            report.errors.push(finding('items-block-shape', 'error',
+              `词书区块 ## ${mode.zh} 列头漂移（下游字段会静默丢失）：期望 [${mode.cols.join('/')}]，实际 [${cells.join('/')}]`, rel))
+          }
+        }
+        // rowIdx 2 = 分隔行，3+ = 数据行：内容契约由 zod 与写端同构兜底，不在此重复
+      } else if (line.trim() !== '') {
+        // 块尾零截断注记（kg-repair 的 > uncertain: 溯源尾注、区块间 --- 分隔线）不报：
+        // 实证 26 处存量均为零截断（杂质行后至下一标题/EOF 无表行），规则只拦真截断
+        impurity = true
+      }
+    }
   }
 }
 

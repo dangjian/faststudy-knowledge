@@ -88,3 +88,16 @@ test('renderItemsMd: 区块渲染（写端与解析端同构，无 front-matter�
   assert.deepEqual(doc.tables['Sentence']![0]!.english, ['Hello', 'world'])
   assert.equal(md.includes('习题'), false)
 })
+
+test('重复同类词书区块 fail-loud（2026-11 词表事故防复发）', () => {
+  const md = [
+    '---', 'sectionId: X-C1-S1', '---', '正文', '',
+    '## 单词', '',
+    '| id | word | ipa | pos | meaning |', '| --- | --- | --- | --- | --- |',
+    '| w1 | hello | | int. | 你好 |', '',
+    '## 单词', '',
+    '| id | word | ipa | pos | meaning |', '| --- | --- | --- | --- | --- |',
+    '| w2 | hi | | int. | 嗨 |',
+  ].join('\n')
+  assert.throws(() => parseItemsMd(md, 'x.md'), /重复的词书区块 ## 单词/)
+})

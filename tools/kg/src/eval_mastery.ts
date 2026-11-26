@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import type { LoadedGraph } from './load.js'
+import { appendFailureLog } from './eval_failure_log.js'
 
 export interface MasteryGoldItem {
   concept: string
@@ -75,5 +76,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`保持率：${(r.keepRate * 100).toFixed(1)}%`)
   for (const x of r.regressed.slice(0, 5)) console.log(`  △ 回归：${x.title} → ${x.text.slice(0, 40)}`)
   for (const x of r.lingering.slice(0, 5)) console.log(`  △ 应删未删：${x.title} → ${x.text.slice(0, 40)}`)
-  if (r.regressed.length || r.lingering.length || r.missing.length) process.exit(1)
+  if (r.regressed.length || r.lingering.length || r.missing.length) {
+    appendFailureLog(root, 'mastery', [
+      ...r.regressed.map(x => ({ caseId: `regressed:${x.concept}`, failures: [`金标 pass 评语消失: ${x.title}`] })),
+      ...r.lingering.map(x => ({ caseId: `lingering:${x.concept}`, failures: [`金标 fail 评语仍在: ${x.title}`] })),
+      ...r.missing.map(x => ({ caseId: `missing:${x.concept}`, failures: [`概念缺失: ${x.title}`] })),
+    ])
+    process.exit(1)
+  }
 }

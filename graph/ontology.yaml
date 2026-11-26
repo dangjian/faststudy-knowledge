@@ -4,6 +4,10 @@
 #   graph=graph/entities/ 下的实体(身份+我方标注)；derived=由 content md 派生,无独立源文件
 #   （2026-08-28 content 去 YAML 化：content/ 只放 md；2026-09-27 content v4 章节区块融合：
 #     词书四类由 sections/章 index 文末区块派生，Figure/ExamModel 与 applies_to 随之退役）
+# 受控词表（zod 为执行点，schema/entities.ts 的 SUBJECTS/GRADES/TERMS 为准）：
+#   subject ∈ {数学,语文,英语,科学,道德与法治,历史,地理,生物,物理,化学}（十科）
+#   grade ∈ '1'..'9'；term ∈ '0'(全一册)|'1'(上册)|'2'(下册)
+#   conceptType/strength/reviewed/standardEdition/origin 的枚举已内联于 zod schema
 entity_types:
   Textbook:
     layer: structure

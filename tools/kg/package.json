@@ -28,6 +28,8 @@
     "eval:mastery": "tsx src/eval_mastery.ts ../..",
     "eval:strength": "tsx src/eval_strength.ts ../..",
     "demo": "tsx src/build_demo.ts ../..",
+    "audit": "tsx src/audit.ts ../..",
+    "stale": "tsx src/stale.ts ../..",
     "pages": "python3 scripts/check_pages.py"
   },
   "dependencies": {

@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { lint, checkSectionTocAgree, checkBookIndexRequired, checkSectionConceptMin, checkSectionConceptMinJunior, checkCoveredByAnchor } from '../src/lint.js'
+import { lint, checkSectionTocAgree, checkBookIndexRequired, checkSectionConceptMin, checkSectionConceptMinJunior, checkCoveredByAnchor, checkItemsBlockShape } from '../src/lint.js'
 import { loadGraph } from '../src/load.js'
+import type { LoadedGraph } from '../src/load.js'
 import type { LintReport, LintFinding } from '../src/schema/types.js'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -302,9 +303,11 @@ test('rule 16 book-frontmatter-schema: 合法 fixture 的 subject 不报错', ()
 })
 
 test('rule 16 book-frontmatter-schema: subject 用英文值报错(学科取值口径统一)', () => {
+  // 2026-11-25 受控词表收紧后契约前移：subject ∈ SUBJECTS(zod enum) 的校验在 loadGraph 端
+  // fail-loud throw，不再产生 lint finding（rule 16 内的 subject/origin 分支退为先于本任务
+  // 的不可达双保险，清理另立任务）。
   withBookSubject('subject: English', () => {
-    assert.ok(lint(loadGraph(fixtures)).errors.some(
-      f => f.rule === 'book-frontmatter-schema' && /subject/.test(f.message) && /English/.test(f.message)))
+    assert.throws(() => loadGraph(fixtures), /subject/)
   })
 })
 
@@ -586,4 +589,26 @@ test('rule 25 section-concept-min-junior: 初中真内容节无概念报 warning
   assert.deepEqual(refs, ['T1-C1-S1']) // 章名含「综合与实践」、节名含「复习题」均豁免
   assert.equal(r.errors.length, 0, '该规则只报警告，不阻塞构建')
   rmSync(root, { recursive: true, force: true })
+})
+
+test('rule 26 词书区块：列头漂移与真截断都是 error，块尾零截断注记不报', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'kg-rule26-'))
+  const secDir = join(tmp, 'content', 'x', 'chapters', 'C1', 'sections')
+  mkdirSync(secDir, { recursive: true })
+  // 列头漂移（缺 3 列；不经 loadGraph，避免 zod 先拦）
+  writeFileSync(join(secDir, 'S1.md'),
+    '---\nsectionId: X-C1-S1\n---\n正文\n\n## 单词\n\n| id | word |\n| --- | --- |\n| w1 | hi |\n')
+  // 块尾杂质行（EOF，零截断）——不报（26 处存量惯例实证：> uncertain 尾注 / --- 分隔线）
+  writeFileSync(join(secDir, 'S2.md'),
+    '---\nsectionId: X-C1-S2\n---\n正文\n\n## 单词\n\n| id | word | ipa | pos | meaning |\n| --- | --- | --- | --- | --- |\n| w1 | hi | | int. | 你好 |\n> uncertain：注释块整段缺失，据印X—Y页图逐条重建\n')
+  // 真截断：杂质行后同区块仍见表行
+  writeFileSync(join(secDir, 'S3.md'),
+    '---\nsectionId: X-C1-S3\n---\n正文\n\n## 单词\n\n| id | word | ipa | pos | meaning |\n| --- | --- | --- | --- | --- |\n| w1 | hi | | int. | 你好 |\n杂质行\n| w2 | bye | | int. | 再见 |\n')
+  const g = { rootDir: tmp, entities: [], relations: [], ontology: { entity_types: {}, relation_types: [] }, entityFiles: new Map() } as unknown as LoadedGraph
+  const report: LintReport = { errors: [], warnings: [] }
+  checkItemsBlockShape(g, report)
+  assert.ok(report.errors.some(f => f.rule === 'items-block-shape' && f.message.includes('列头漂移')))
+  assert.ok(report.errors.some(f => f.rule === 'items-block-shape' && f.message.includes('静默丢弃')))
+  assert.ok(!report.errors.some(f => f.message.includes('S2')), '块尾零截断注记不得报错')
+  rmSync(tmp, { recursive: true, force: true })
 })

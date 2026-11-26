@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import type { LoadedGraph } from './load.js'
+import { appendFailureLog } from './eval_failure_log.js'
 
 export interface PartOfGoldItem {
   from: string
@@ -86,6 +87,7 @@ if (isCli) {
   console.log(`\n金标保持率：${pct(Math.round(r.keepRate * 100), 100)}`)
 
   if (r.regressions.length) {
+    appendFailureLog(root, 'partof', r.regressions.map(x => ({ caseId: `${x.from}→${x.to}`, failures: [`金标 correct part_of 边消失: ${x.fromTitle} → ${x.toTitle}`] })))
     console.log(`\n✖ 回归 ${r.regressions.length} 条（金标判为正确，但边已不在）：`)
     for (const x of r.regressions.slice(0, 20)) console.log(`  - ${x.fromTitle} → ${x.toTitle}（${x.note ?? ''}）`)
     process.exit(1)

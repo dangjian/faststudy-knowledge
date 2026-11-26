@@ -5,12 +5,15 @@ import { parse } from 'yaml'
 import { loadGraph } from './load.js'
 import { lint, loadSuspendedEdges } from './lint.js'
 import { projectRuntimeView, runtimeViewMeta } from './runtime_view.js'
+import { computeCoverage, type CoverageReport } from './coverage.js'
 import type { Graph, Entity, RelationEdge } from './schema/types.js'
 
 export interface BuildResult {
   graph: Graph
   stats: { nodes: number; edges: number; byType: Record<string, number>; byRelation: Record<string, number> }
   standards: { conceptsWithStandards: number; alignedChapters: number; totalStandardIds: number }
+  /** dist/coverage.json 的内容——只读自证，不参与图数据 */
+  coverage: CoverageReport
 }
 
 const BUILD_VERSION = '1.0.0'
@@ -157,9 +160,11 @@ export function build(g: ReturnType<typeof loadGraph>, opts?: { rootDir?: string
     throw new Error(`lint 失败，${report.errors.length} 个 error，先修复再 build`)
   }
 
-  const chapterMap = opts?.chapterStandards ?? (rootDir
-    ? loadChapterStandards(rootDir).chapterMap
-    : new Map<string, string[]>())
+  const loaded = rootDir
+    ? loadChapterStandards(rootDir)
+    : { chapterMap: new Map<string, string[]>(), standardsRegistry: new Map<string, { subject: string; edition: string; theme: string }>() }
+  const chapterMap = opts?.chapterStandards ?? loaded.chapterMap
+  const standardsRegistry = loaded.standardsRegistry
 
   const maps = buildGradeMaps(g)
 
@@ -208,6 +213,15 @@ export function build(g: ReturnType<typeof loadGraph>, opts?: { rootDir?: string
   for (const e of g.entities) byType[e.type] = (byType[e.type] ?? 0) + 1
   const byRelation: Record<string, number> = {}
   for (const r of edges) byRelation[r.type] = (byRelation[r.type] ?? 0) + 1
+
+  const coverage = computeCoverage({
+    entities: g.entities,
+    edges,
+    chapterMap,
+    standardsRegistry,
+    maps,
+  })
+
   return {
     graph,
     stats: { nodes: g.entities.length, edges: edges.length, byType, byRelation },
@@ -218,6 +232,7 @@ export function build(g: ReturnType<typeof loadGraph>, opts?: { rootDir?: string
         g.entities.flatMap((e) => (e.type === 'Concept' ? ((e as Record<string, unknown>).standards as string[] | undefined) ?? [] : [])),
       ).size,
     },
+    coverage,
   }
 }
 
@@ -292,11 +307,14 @@ function main(): void {
 
   const graphPath = resolve(distDir, 'graph.json')
   const statsPath = resolve(distDir, 'stats.json')
+  const coveragePath = resolve(distDir, 'coverage.json')
   // graph.json 是后端运行时视图,按白名单投影且不缩进(见 runtime_view.ts)；
   // stats/manifest 是给人读的,保持缩进
   const runtime = projectRuntimeView(result.graph)
   writeFileSync(graphPath, JSON.stringify(runtime))
   writeFileSync(statsPath, JSON.stringify(result.stats, null, 2))
+  // 自证缺口：只读产物，全部字段可由 graph/ 与两份课标表重算（不含时间戳以外的不确定性）
+  writeFileSync(coveragePath, JSON.stringify({ generatedAt: new Date().toISOString(), buildVersion: BUILD_VERSION, ...result.coverage }, null, 2))
 
   // manifest：计数 + 各产物 SHA-256 校验和（强化对外分发可信度）
   const manifest = {
@@ -305,6 +323,7 @@ function main(): void {
     contract: {
       graphJson: '{ nodes: Entity[], edges: RelationEdge[] } —— 运行时视图,已按 runtimeView 投影',
       statsJson: '{ nodes, edges, byType, byRelation } —— 建库口径,投影前',
+      coverageJson: '{ standards, textbooks, prerequisite, concepts, edges } —— 缺口自证；standards.granularity 恒为 theme',
     },
     // counts 为源图计数(投影前);graph.json 的实际计数见 runtimeView.counts
     counts: {
@@ -327,6 +346,7 @@ function main(): void {
     files: {
       'graph.json': { sha256: sha256Of(graphPath), bytes: readFileSync(graphPath).length },
       'stats.json': { sha256: sha256Of(statsPath), bytes: readFileSync(statsPath).length },
+      'coverage.json': { sha256: sha256Of(coveragePath), bytes: readFileSync(coveragePath).length },
     },
   }
   const manifestPath = resolve(distDir, 'manifest.json')
@@ -356,6 +376,12 @@ function main(): void {
   lines.push(line)
   writeFileSync(trendsPath, lines.join('\n') + '\n')
 
+  const cov = result.coverage
+  console.log(
+    `coverage: 概念 ${cov.concepts.total}（孤儿 ${cov.concepts.orphan}）| 先修 ${cov.prerequisite.total}（跨书 ${cov.prerequisite.crossBook}，带理由 ${cov.prerequisite.withReason}）| ` +
+    `课标 ${cov.standards.referenced}/${cov.standards.entries}，` +
+    Object.entries(cov.standards.byEdition).map(([ed, s]) => `${ed} ${s.chapters} 章/${s.textbooks} 本`).join('，'),
+  )
   console.log(`build 完成: ${result.stats.nodes} nodes, ${result.stats.edges} edges -> dist/`)
   console.log(JSON.stringify(result.stats.byType))
   console.log(`manifest: ${manifest.files['graph.json']!.sha256.slice(0, 16)}… (version ${BUILD_VERSION})`)

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 import { loadGraph } from './load.js'
 import { Query } from './query.js'
+import { appendFailureLog } from './eval_failure_log.js'
 import type { Entity, RelationEdge } from './schema/types.js'
 
 export interface EvalCase {
@@ -137,6 +138,9 @@ function main(): void {
     for (const f of r.failures) console.error(`    ${f}`)
   }
   const failed = results.filter(r => !r.pass)
+  if (failed.length) {
+    appendFailureLog(root, 'golden', failed.map(r => ({ caseId: r.id, failures: r.failures })))
+  }
   console.log(`\neval: ${results.length - failed.length}/${results.length} 通过`)
 
   // 结果落盘 + 与上一轮对比(文件写失败不吞错,直接抛出)

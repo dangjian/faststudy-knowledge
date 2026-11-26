@@ -13,6 +13,7 @@ import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import { loadGraph } from './load.js'
 import type { LoadedGraph } from './load.js'
+import { appendFailureLog } from './eval_failure_log.js'
 
 export interface CoveredGoldItem {
   id: string
@@ -125,6 +126,7 @@ if (isCli) {
     + `（章级 ${pct(Math.round(r.keepRateByLevel.chapter * 100), 100)} / 节级 ${pct(Math.round(r.keepRateByLevel.section * 100), 100)}）`)
 
   if (r.regressions.length) {
+    appendFailureLog(root, 'covered', r.regressions.map(x => ({ caseId: `${x.id}→${x.target}`, failures: [`金标 ${x.verdict} 边消失: ${x.concept} → ${x.target}`] })))
     console.log(`\n✖ 回归 ${r.regressions.length} 条（金标判为正确，但边已不在）：`)
     for (const x of r.regressions.slice(0, 20)) console.log(`  - ${x.concept} → ${x.target}（${x.note ?? ''}）`)
     process.exit(1)

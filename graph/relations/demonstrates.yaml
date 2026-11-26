@@ -562,11 +562,11 @@
   to: concept:英语:anger
 - from: word:PEP-8-2-English:U3:stranger
   to: concept:英语:anger
-- from: word:PEP-8-2-English:U3:idiom
+- from: word:PEP-8-2-English:U7:idiom
   to: concept:英语:Idioms
 - from: word:PEP-8-2-English:U3:anger
   to: concept:英语:anger
-- from: word:PEP-8-2-English:U3:relax
+- from: word:PEP-8-2-English:U1:relax
   to: concept:英语:relax
 - from: sentence:PEP-8-2-English:U3:s1
   to: concept:英语:although
@@ -644,7 +644,7 @@
   to: concept:英语:unless
 - from: phrase:PEP-8-2-English:U7:reading-log
   to: concept:英语:阅读日志
-- from: word:PEP-8-2-English:U8:volunteer
+- from: word:PEP-8-2-English:U5:volunteer
   to: concept:英语:Volunteer
 - from: word:PEP-8-2-English:U8:sneeze
   to: concept:英语:Sneezing
@@ -652,7 +652,7 @@
   to: concept:英语:Germs
 - from: word:PEP-8-2-English:U8:allergy
   to: concept:英语:Allergy
-- from: word:PEP-8-2-English:U8:allergic
+- from: word:PEP-8-2-English:U2:allergic
   to: concept:英语:Allergy
 - from: word:PEP-8-2-English:U8:laugh
   to: concept:英语:Laughter
@@ -664,11 +664,11 @@
   to: concept:英语:Chemicals
 - from: word:PEP-8-2-English:U8:adapt
   to: concept:英语:Adaptation
-- from: word:PEP-8-2-English:U8:tornado
+- from: word:PEP-8-2-English:U5:tornado
   to: concept:英语:Tornado
-- from: word:PEP-8-2-English:U8:tornado
+- from: word:PEP-8-2-English:U5:tornado
   to: concept:英语:Dragon as a cultural symbol
-- from: word:PEP-8-2-English:U8:shoulder
+- from: word:PEP-8-2-English:U4:shoulder
   to: concept:英语:should
 - from: word:PEP-8-2-English:U8:kid
   to: concept:英语:Laughter
@@ -902,7 +902,7 @@
   to: concept:英语:月份表达
 - from: word:PEP-7-1-English:U10:april
   to: concept:英语:月份表达
-- from: word:PEP-7-1-English:U10:may
+- from: word:PEP-7-1-English:U1:may
   to: concept:英语:月份表达
 - from: word:PEP-7-1-English:U10:june
   to: concept:英语:月份表达
@@ -934,17 +934,17 @@
   to: concept:英语:特殊疑问词
 - from: word:PEP-7-1-English:U10:when
   to: concept:英语:特殊疑问词
-- from: word:PEP-7-1-English:U10:what
+- from: word:PEP-7-1-English:U1:what
   to: concept:英语:特殊疑问词
 - from: word:PEP-7-1-English:U10:who
   to: concept:英语:特殊疑问词
-- from: word:PEP-7-1-English:U10:where
+- from: word:PEP-7-1-English:U2:where
   to: concept:英语:特殊疑问词
 - from: word:PEP-7-1-English:U10:why
   to: concept:英语:特殊疑问词
 - from: word:PEP-7-1-English:U10:old
   to: concept:英语:询问年龄
-- from: word:PEP-7-1-English:U10:many
+- from: word:PEP-7-1-English:U3:many
   to: concept:英语:特殊疑问词
 - from: word:PEP-7-1-English:U10:much
   to: concept:英语:特殊疑问词
@@ -1010,13 +1010,13 @@
   to: concept:英语:有意义的活动
 - from: word:PEP-7-1-English:U10:symbol
   to: concept:英语:生日意义
-- from: word:PEP-7-1-English:U10:photo
+- from: word:PEP-7-1-English:U5:photo
   to: concept:英语:有意义的活动
-- from: word:PEP-7-1-English:U10:plant
+- from: word:PEP-7-1-English:U3:plant
   to: concept:英语:有意义的活动
 - from: word:PEP-7-1-English:U10:grow
   to: concept:英语:有意义的活动
-- from: word:PEP-7-1-English:U10:favourite
+- from: word:PEP-7-1-English:U4:favourite
   to: concept:英语:有意义的活动
 - from: sentence:PEP-7-1-English:U2:s1
   to: concept:英语:特殊疑问句 What do you have?
@@ -1068,7 +1068,7 @@
   to: concept:英语:颜色词汇
 - from: word:PEP-7-1-English:U2:orange
   to: concept:英语:颜色词汇
-- from: word:PEP-7-1-English:U2:green
+- from: word:PEP-7-1-English:U4:green
   to: concept:英语:颜色词汇
 - from: word:PEP-7-1-English:U2:blue
   to: concept:英语:颜色词汇
@@ -1224,7 +1224,7 @@
   to: concept:英语:描述农场
 - from: word:PEP-7-1-English:U3:cat
   to: concept:英语:元音字母的短音发音
-- from: word:PEP-7-1-English:U3:bed
+- from: word:PEP-7-1-English:U2:bed
   to: concept:英语:元音字母的短音发音
 - from: word:PEP-7-1-English:U3:hot
   to: concept:英语:元音字母的短音发音
@@ -1240,7 +1240,7 @@
   to: concept:英语:元音字母的长音发音
 - from: word:PEP-7-1-English:U3:ten
   to: concept:英语:元音字母的短音发音
-- from: word:PEP-7-1-English:U3:name
+- from: word:PEP-7-1-English:U1:name
   to: concept:英语:元音字母的长音发音
 - from: word:PEP-7-1-English:U3:these
   to: concept:英语:元音字母的长音发音
@@ -1284,15 +1284,15 @@
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U3:grass
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U3:lake
+- from: word:PEP-7-1-English:U2:lake
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U3:house
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U3:home
+- from: word:PEP-7-1-English:U2:home
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U3:beautiful
   to: concept:英语:描述农场
-- from: word:PEP-7-1-English:U3:green
+- from: word:PEP-7-1-English:U4:green
   to: concept:英语:颜色询问
 - from: phrase:PEP-7-1-English:U3:black-rabbits
   to: concept:英语:颜色询问
@@ -1300,7 +1300,7 @@
   to: concept:英语:颜色询问
 - from: phrase:PEP-7-1-English:U3:brown-ducks
   to: concept:英语:颜色询问
-- from: word:PEP-7-1-English:U3:red
+- from: word:PEP-7-1-English:U2:red
   to: concept:英语:颜色询问
 - from: word:PEP-7-1-English:U3:pink
   to: concept:英语:颜色询问
@@ -1316,7 +1316,7 @@
   to: concept:英语:祈使句
 - from: word:PEP-7-1-English:U3:see
   to: concept:英语:特殊疑问句 What...? 与 How many...?
-- from: word:PEP-7-1-English:U3:have
+- from: word:PEP-7-1-English:U1:have
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U3:like
   to: concept:英语:特殊疑问句 What...? 与 How many...?
@@ -1324,11 +1324,11 @@
   to: concept:英语:祈使句
 - from: word:PEP-7-1-English:U4:full
   to: concept:英语:姓氏与名字
-- from: word:PEP-7-1-English:U4:name
+- from: word:PEP-7-1-English:U1:name
   to: concept:英语:询问个人信息
-- from: word:PEP-7-1-English:U4:name
+- from: word:PEP-7-1-English:U1:name
   to: concept:英语:姓氏与名字
-- from: word:PEP-7-1-English:U4:class
+- from: word:PEP-7-1-English:U1:class
   to: concept:英语:询问个人信息
 - from: word:PEP-7-1-English:U4:grade
   to: concept:英语:询问个人信息
@@ -1442,13 +1442,13 @@
   to: concept:英语:like/love+名词/动名词
 - from: phrase:PEP-7-1-English:U4:favourite-food
   to: concept:英语:like/love+名词/动名词
-- from: word:PEP-7-1-English:U4:pet
+- from: word:PEP-7-1-English:U3:pet
   to: concept:英语:like/love+名词/动名词
 - from: word:PEP-7-1-English:U4:band
   to: concept:英语:like/love+名词/动名词
 - from: word:PEP-7-1-English:U4:guitar
   to: concept:英语:like/love+名词/动名词
-- from: word:PEP-7-1-English:U4:weekend
+- from: word:PEP-7-1-English:U9:weekend
   to: concept:英语:一般现在时（be动词）
 - from: word:PEP-7-1-English:U4:introduce
   to: concept:英语:自我介绍与介绍他人
@@ -1606,11 +1606,11 @@
   to: concept:英语:描述人物外貌和性格的形容词
 - from: word:PEP-7-1-English:U5:different
   to: concept:英语:描述人物外貌和性格的形容词
-- from: word:PEP-7-1-English:U5:beautiful
+- from: word:PEP-7-1-English:U3:beautiful
   to: concept:英语:描述人物外貌和性格的形容词
 - from: word:PEP-7-1-English:U5:handsome
   to: concept:英语:描述人物外貌和性格的形容词
-- from: word:PEP-7-1-English:U5:kind
+- from: word:PEP-7-1-English:U3:kind
   to: concept:英语:描述人物外貌和性格的形容词
 - from: word:PEP-7-1-English:U5:laugh
   to: concept:英语:描述人物外貌和性格
@@ -1780,7 +1780,7 @@
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:locker
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:desk
+- from: word:PEP-7-1-English:U2:desk
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:drawer
   to: concept:英语:名词复数
@@ -1792,7 +1792,7 @@
   to: concept:英语:形容词描述地点
 - from: word:PEP-7-1-English:U6:important
   to: concept:英语:形容词描述地点
-- from: word:PEP-7-1-English:U6:behind
+- from: word:PEP-7-1-English:U3:behind
   to: concept:英语:方位介词
 - from: word:PEP-7-1-English:U6:between
   to: concept:英语:方位介词
@@ -1804,15 +1804,15 @@
   to: concept:英语:方位介词
 - from: word:PEP-7-1-English:U6:smart-whiteboard
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:chair
+- from: word:PEP-7-1-English:U2:chair
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:clock
+- from: word:PEP-7-1-English:U2:clock
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:map
+- from: word:PEP-7-1-English:U3:map
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:computer
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:plant
+- from: word:PEP-7-1-English:U3:plant
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:reading-corner
   to: concept:英语:名词复数
@@ -1830,9 +1830,9 @@
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:table
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:flower
+- from: word:PEP-7-1-English:U3:flower
   to: concept:英语:名词复数
-- from: word:PEP-7-1-English:U6:tree
+- from: word:PEP-7-1-English:U3:tree
   to: concept:英语:名词复数
 - from: word:PEP-7-1-English:U6:famous
   to: concept:英语:形容词描述地点
@@ -1850,9 +1850,9 @@
   to: concept:英语:学科词汇
 - from: word:PEP-7-1-English:U7:subject
   to: concept:英语:School Subjects
-- from: word:PEP-7-1-English:U7:favourite
+- from: word:PEP-7-1-English:U4:favourite
   to: concept:英语:表达喜好和原因
-- from: word:PEP-7-1-English:U7:favourite
+- from: word:PEP-7-1-English:U4:favourite
   to: concept:英语:Favourite Subject
 - from: word:PEP-7-1-English:U7:because
   to: concept:英语:连词 because
@@ -1908,9 +1908,9 @@
   to: concept:英语:学科词汇
 - from: word:PEP-7-1-English:U7:art
   to: concept:英语:School Subjects
-- from: word:PEP-7-1-English:U7:music
+- from: word:PEP-7-1-English:U2:music
   to: concept:英语:学科词汇
-- from: word:PEP-7-1-English:U7:music
+- from: word:PEP-7-1-English:U2:music
   to: concept:英语:School Subjects
 - from: word:PEP-7-1-English:U7:pe
   to: concept:英语:学科词汇
@@ -1920,9 +1920,9 @@
   to: concept:英语:学科词汇
 - from: word:PEP-7-1-English:U7:it
   to: concept:英语:School Subjects
-- from: word:PEP-7-1-English:U7:chinese
+- from: word:PEP-7-1-English:U3:chinese
   to: concept:英语:学科词汇
-- from: word:PEP-7-1-English:U7:chinese
+- from: word:PEP-7-1-English:U3:chinese
   to: concept:英语:School Subjects
 - from: word:PEP-7-1-English:U7:english
   to: concept:英语:学科词汇
@@ -1984,13 +1984,13 @@
   to: concept:英语:形容词描述科目
 - from: sentence:PEP-7-1-English:U7:s7
   to: concept:英语:表达喜好和原因
-- from: word:PEP-7-1-English:U7:important
+- from: word:PEP-7-1-English:U6:important
   to: concept:英语:Adjectives to Describe Subjects
-- from: word:PEP-7-1-English:U7:important
+- from: word:PEP-7-1-English:U6:important
   to: concept:英语:形容词描述科目
-- from: word:PEP-7-1-English:U7:fun
+- from: word:PEP-7-1-English:U3:fun
   to: concept:英语:Adjectives to Describe Subjects
-- from: word:PEP-7-1-English:U7:fun
+- from: word:PEP-7-1-English:U3:fun
   to: concept:英语:形容词描述科目
 - from: phrase:PEP-7-1-English:U7:school-subjects
   to: concept:英语:School Subjects
@@ -2016,9 +2016,9 @@
   to: concept:英语:学科词汇
 - from: word:PEP-7-1-English:U7:science
   to: concept:英语:School Subjects
-- from: word:PEP-7-1-English:U7:gym
+- from: word:PEP-7-1-English:U6:gym
   to: concept:英语:学科词汇
-- from: word:PEP-7-1-English:U7:gym
+- from: word:PEP-7-1-English:U6:gym
   to: concept:英语:School Subjects
 - from: word:PEP-7-1-English:U7:excellent
   to: concept:英语:Adjectives to Describe Subjects
@@ -2048,19 +2048,19 @@
   to: concept:英语:俱乐部名称
 - from: word:PEP-7-1-English:U8:join
   to: concept:英语:询问和表达能力
-- from: word:PEP-7-1-English:U8:can
+- from: word:PEP-7-1-English:U1:can
   to: concept:英语:情态动词 can
-- from: word:PEP-7-1-English:U8:can
+- from: word:PEP-7-1-English:U1:can
   to: concept:英语:情态动词can表能力
 - from: word:PEP-7-1-English:U8:can-t
   to: concept:英语:情态动词can表能力
 - from: phrase:PEP-7-1-English:U8:play-the-guitar
   to: concept:英语:情态动词can表能力
-- from: word:PEP-7-1-English:U8:chess
+- from: word:PEP-7-1-English:U5:chess
   to: concept:英语:俱乐部名称
 - from: word:PEP-7-1-English:U8:paint
   to: concept:英语:表达兴趣和爱好
-- from: word:PEP-7-1-English:U8:sing
+- from: word:PEP-7-1-English:U3:sing
   to: concept:英语:表达兴趣和爱好
 - from: word:PEP-7-1-English:U8:dance
   to: concept:英语:表达兴趣和爱好
@@ -2070,23 +2070,23 @@
   to: concept:英语:表达兴趣和爱好
 - from: phrase:PEP-7-1-English:U8:read-with-feeling
   to: concept:英语:表达兴趣和爱好
-- from: word:PEP-7-1-English:U8:instrument
+- from: word:PEP-7-1-English:U7:instrument
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:guitar
+- from: word:PEP-7-1-English:U4:guitar
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:violin
+- from: word:PEP-7-1-English:U5:violin
   to: concept:英语:俱乐部名称
 - from: word:PEP-7-1-English:U8:drum
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:music
+- from: word:PEP-7-1-English:U2:music
   to: concept:英语:俱乐部名称
 - from: phrase:PEP-7-1-English:U8:art-club
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:science
+- from: word:PEP-7-1-English:U7:science
   to: concept:英语:俱乐部名称
 - from: word:PEP-7-1-English:U8:drama
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:ping-pong
+- from: word:PEP-7-1-English:U5:ping-pong
   to: concept:英语:俱乐部名称
 - from: phrase:PEP-7-1-English:U8:science-club
   to: concept:英语:俱乐部名称
@@ -2162,13 +2162,13 @@
   to: concept:英语:表达兴趣和爱好
 - from: word:PEP-7-1-English:U8:story
   to: concept:英语:表达兴趣和爱好
-- from: word:PEP-7-1-English:U8:book
+- from: word:PEP-7-1-English:U2:book
   to: concept:英语:表达兴趣和爱好
-- from: word:PEP-7-1-English:U8:photo
+- from: word:PEP-7-1-English:U5:photo
   to: concept:英语:表达兴趣和爱好
 - from: phrase:PEP-7-1-English:U8:collect-plants-and-insects
   to: concept:英语:表达兴趣和爱好
-- from: word:PEP-7-1-English:U8:plant
+- from: word:PEP-7-1-English:U3:plant
   to: concept:英语:表达兴趣和爱好
 - from: word:PEP-7-1-English:U8:insect
   to: concept:英语:表达兴趣和爱好
@@ -2202,7 +2202,7 @@
   to: concept:英语:情态动词can表能力
 - from: word:PEP-7-1-English:U8:robotics
   to: concept:英语:俱乐部名称
-- from: word:PEP-7-1-English:U8:member
+- from: word:PEP-7-1-English:U5:member
   to: concept:英语:俱乐部名称
 - from: phrase:PEP-7-1-English:U8:contact-information
   to: concept:英语:海报制作要素
@@ -2236,9 +2236,9 @@
   to: concept:英语:频率副词
 - from: word:PEP-7-1-English:U9:quarter
   to: concept:英语:时间表达法
-- from: word:PEP-7-1-English:U9:past
+- from: word:PEP-7-1-English:U7:past
   to: concept:英语:时间表达法
-- from: word:PEP-7-1-English:U9:to
+- from: word:PEP-7-1-English:U1:to
   to: concept:英语:时间表达法
 - from: word:PEP-7-1-English:U9:o-clock
   to: concept:英语:时间表达法
@@ -2248,7 +2248,7 @@
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:dinner
   to: concept:英语:日常活动短语
-- from: word:PEP-7-1-English:U9:bed
+- from: word:PEP-7-1-English:U2:bed
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:saying
   to: concept:英语:日常作息
@@ -2360,19 +2360,19 @@
   to: concept:英语:日常作息
 - from: word:PEP-7-1-English:U9:finland
   to: concept:英语:日常作息
-- from: word:PEP-7-1-English:U9:news
+- from: word:PEP-7-1-English:U8:news
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:finnish
   to: concept:英语:日常作息
 - from: word:PEP-7-1-English:U9:home-economics
   to: concept:英语:日常活动短语
-- from: word:PEP-7-1-English:U9:club
+- from: word:PEP-7-1-English:U8:club
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:dark
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:prepare
   to: concept:英语:日常活动短语
-- from: word:PEP-7-1-English:U9:schoolbag
+- from: word:PEP-7-1-English:U2:schoolbag
   to: concept:英语:日常活动短语
 - from: phrase:PEP-7-1-English:U9:listen-to
   to: concept:英语:日常活动短语
@@ -2392,7 +2392,7 @@
   to: concept:英语:Present simple tense
 - from: word:PEP-7-1-English:U9:profession
   to: concept:英语:日常活动短语
-- from: word:PEP-7-1-English:U9:interview
+- from: word:PEP-7-1-English:U8:interview
   to: concept:英语:日常活动短语
 - from: word:PEP-7-1-English:U9:reporter
   to: concept:英语:日常活动短语
@@ -2634,7 +2634,7 @@
   to: concept:英语:健康问题词汇
 - from: word:PEP-8-2-English:U2:vision
   to: concept:英语:健康问题词汇
-- from: word:PEP-8-2-English:U2:reduce
+- from: word:PEP-8-2-English:U1:reduce
   to: concept:英语:建议与忠告
 - from: word:PEP-8-2-English:U2:necessary
   to: concept:英语:建议与忠告
@@ -2770,7 +2770,7 @@
   to: concept:英语:Positive and Negative Emotions
 - from: word:PEP-8-2-English:U3:loneliness
   to: concept:英语:Positive and Negative Emotions
-- from: word:PEP-8-2-English:U3:shock
+- from: word:PEP-8-2-English:U2:shock
   to: concept:英语:Positive and Negative Emotions
 - from: word:PEP-8-2-English:U3:worry
   to: concept:英语:Positive and Negative Emotions
@@ -2782,7 +2782,7 @@
   to: concept:英语:Positive and Negative Emotions
 - from: word:PEP-8-2-English:U3:calm
   to: concept:英语:Positive and Negative Emotions
-- from: word:PEP-8-2-English:U3:advice
+- from: word:PEP-8-2-English:U2:advice
   to: concept:英语:Adjective and Noun Forms
 - from: word:PEP-8-2-English:U3:advise
   to: concept:英语:Adjective and Noun Forms
@@ -2800,7 +2800,7 @@
   to: concept:英语:Adjective and Noun Forms
 - from: word:PEP-8-2-English:U3:shocked
   to: concept:英语:Adjective and Noun Forms
-- from: word:PEP-8-2-English:U3:shock
+- from: word:PEP-8-2-English:U2:shock
   to: concept:英语:Adjective and Noun Forms
 - from: word:PEP-8-2-English:U3:stressful
   to: concept:英语:Adjective Suffixes -ful and -less
@@ -2820,9 +2820,9 @@
   to: concept:英语:Positive and Negative Emotions
 - from: word:PEP-8-2-English:U3:confident
   to: concept:英语:Positive and Negative Emotions
-- from: word:PEP-8-2-English:U3:encourage
+- from: word:PEP-8-2-English:U1:encourage
   to: concept:英语:Positive and Negative Emotions
-- from: word:PEP-8-2-English:U3:manage
+- from: word:PEP-8-2-English:U1:manage
   to: concept:英语:problem-solving
 - from: word:PEP-8-2-English:U3:realize
   to: concept:英语:problem-solving
@@ -2834,13 +2834,13 @@
   to: concept:英语:problem-solving
 - from: word:PEP-8-2-English:U3:forgive
   to: concept:英语:problem-solving
-- from: word:PEP-8-2-English:U3:clear
+- from: word:PEP-8-2-English:U2:clear
   to: concept:英语:problem-solving
 - from: word:PEP-8-2-English:U3:trust
   to: concept:英语:problem-solving
-- from: word:PEP-8-2-English:U3:suggestion
+- from: word:PEP-8-2-English:U1:suggestion
   to: concept:英语:problem-solving
-- from: word:PEP-8-2-English:U3:advice
+- from: word:PEP-8-2-English:U2:advice
   to: concept:英语:problem-solving
 - from: phrase:PEP-8-2-English:U3:take-a-break
   to: concept:英语:problem-solving
@@ -3070,7 +3070,7 @@
   to: concept:英语:自然奇观
 - from: word:PEP-8-2-English:U4:explorer
   to: concept:英语:Natural wonders
-- from: word:PEP-8-2-English:U4:deep
+- from: word:PEP-8-2-English:U3:deep
   to: concept:英语:反义词
 - from: word:PEP-8-2-English:U4:surface
   to: concept:英语:反义词
@@ -3284,7 +3284,7 @@
   to: concept:英语:动词搭配
 - from: word:PEP-8-2-English:U5:supply
   to: concept:英语:动词搭配
-- from: word:PEP-8-2-English:U5:calm
+- from: word:PEP-8-2-English:U3:calm
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:awful
   to: concept:英语:自然灾害词汇
@@ -3292,13 +3292,13 @@
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:cover
   to: concept:英语:动词搭配
-- from: word:PEP-8-2-English:U5:experience
+- from: word:PEP-8-2-English:U4:experience
   to: concept:英语:故事时间线
 - from: word:PEP-8-2-English:U5:trouble
   to: concept:英语:动词搭配
 - from: word:PEP-8-2-English:U5:warn
   to: concept:英语:动词搭配
-- from: word:PEP-8-2-English:U5:advise
+- from: word:PEP-8-2-English:U3:advise
   to: concept:英语:动词搭配
 - from: word:PEP-8-2-English:U5:attention
   to: concept:英语:动词搭配
@@ -3314,7 +3314,7 @@
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:guard
   to: concept:英语:自然灾害词汇
-- from: word:PEP-8-2-English:U5:panic
+- from: word:PEP-8-2-English:U2:panic
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:scream
   to: concept:英语:过去进行时
@@ -3330,11 +3330,11 @@
   to: concept:英语:合成法
 - from: word:PEP-8-2-English:U5:refuse
   to: concept:英语:动词搭配
-- from: word:PEP-8-2-English:U5:hit
+- from: word:PEP-8-2-English:U2:hit
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:alarm
   to: concept:英语:自然灾害词汇
-- from: word:PEP-8-2-English:U5:pour
+- from: word:PEP-8-2-English:U2:pour
   to: concept:英语:自然灾害词汇
 - from: word:PEP-8-2-English:U5:thunder
   to: concept:英语:自然灾害词汇
@@ -3376,7 +3376,7 @@
   to: concept:英语:table manners
 - from: word:PEP-8-2-English:U6:guest
   to: concept:英语:table manners
-- from: word:PEP-8-2-English:U6:knife
+- from: word:PEP-8-2-English:U2:knife
   to: concept:英语:table manners
 - from: word:PEP-8-2-English:U6:fork
   to: concept:英语:table manners
@@ -3386,19 +3386,19 @@
   to: concept:英语:table manners
 - from: phrase:PEP-8-2-English:U6:offer-someone-something
   to: concept:英语:礼貌用语
-- from: word:PEP-8-2-English:U6:press
+- from: word:PEP-8-2-English:U2:press
   to: concept:英语:greetings
 - from: word:PEP-8-2-English:U6:palm
   to: concept:英语:greetings
-- from: word:PEP-8-2-English:U6:special
+- from: word:PEP-8-2-English:U3:special
   to: concept:英语:Cultural customs
-- from: word:PEP-8-2-English:U6:common
+- from: word:PEP-8-2-English:U4:common
   to: concept:英语:Cultural customs
 - from: word:PEP-8-2-English:U6:uncommon
   to: concept:英语:Negative prefixes un-, in-, im-
-- from: word:PEP-8-2-English:U6:patient
+- from: word:PEP-8-2-English:U2:patient
   to: concept:英语:Negative prefixes un-, in-, im-
-- from: word:PEP-8-2-English:U6:avoid
+- from: word:PEP-8-2-English:U2:avoid
   to: concept:英语:table manners
 - from: phrase:PEP-8-2-English:U6:stick-chopsticks-into
   to: concept:英语:table manners
@@ -3422,7 +3422,7 @@
   to: concept:英语:table manners
 - from: word:PEP-8-2-English:U6:shared
   to: concept:英语:table manners
-- from: word:PEP-8-2-English:U6:advice
+- from: word:PEP-8-2-English:U2:advice
   to: concept:英语:礼貌用语
 - from: word:PEP-8-2-English:U6:proper
   to: concept:英语:Negative prefixes un-, in-, im-
@@ -3432,7 +3432,7 @@
   to: concept:英语:Negative prefixes un-, in-, im-
 - from: word:PEP-8-2-English:U6:impatient
   to: concept:英语:Negative prefixes un-, in-, im-
-- from: word:PEP-8-2-English:U6:excited
+- from: word:PEP-8-2-English:U3:excited
   to: concept:英语:Adjectives ending in -ed and -ing
 - from: word:PEP-8-2-English:U6:exciting
   to: concept:英语:Adjectives ending in -ed and -ing
@@ -3522,7 +3522,7 @@
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:secret
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:unfortunately
+- from: word:PEP-8-2-English:U5:unfortunately
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:take-care-of
   to: concept:英语:书评要素
@@ -3532,23 +3532,23 @@
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:gardening
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:cousin
+- from: word:PEP-8-2-English:U3:cousin
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:weak
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:illness
+- from: word:PEP-8-2-English:U2:illness
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:prove
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:fresh
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:alive
+- from: word:PEP-8-2-English:U4:alive
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:force
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:attack
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:report
+- from: word:PEP-8-2-English:U5:report
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:base
   to: concept:英语:书评要素
@@ -3582,7 +3582,7 @@
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:succeed
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:shark
+- from: word:PEP-8-2-English:U4:shark
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:bone
   to: concept:英语:书评要素
@@ -3596,15 +3596,15 @@
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:tragic
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:survive
+- from: word:PEP-8-2-English:U4:survive
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:weight
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:shoulder
+- from: word:PEP-8-2-English:U4:shoulder
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:quote
   to: concept:英语:书评要素
-- from: word:PEP-8-2-English:U7:volunteer
+- from: word:PEP-8-2-English:U5:volunteer
   to: concept:英语:书评要素
 - from: word:PEP-8-2-English:U7:benefit
   to: concept:英语:书评要素
@@ -3692,19 +3692,19 @@
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:waste
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:volunteer
+- from: word:PEP-8-2-English:U5:volunteer
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:volunteer
+- from: word:PEP-8-2-English:U5:volunteer
   to: concept:英语:Volunteer Work
 - from: word:PEP-8-2-English:U8:organization
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:interview
+- from: word:PEP-8-2-English:U5:interview
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:player
+- from: word:PEP-8-2-English:U3:player
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:stadium
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:match
+- from: word:PEP-8-2-English:U3:match
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:museum
   to: concept:英语:志愿者活动词汇
@@ -3740,27 +3740,27 @@
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:walk
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:inspire
+- from: word:PEP-8-2-English:U7:inspire
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:nursing
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:youth
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:lonely
+- from: word:PEP-8-2-English:U3:lonely
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:chess
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:mobile
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:experience
+- from: word:PEP-8-2-English:U4:experience
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:share
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:since
+- from: word:PEP-8-2-English:U7:since
   to: concept:英语:for和since的用法
-- from: word:PEP-8-2-English:U8:since
+- from: word:PEP-8-2-English:U7:since
   to: concept:英语:现在完成时的时间状语
-- from: word:PEP-8-2-English:U8:since
+- from: word:PEP-8-2-English:U7:since
   to: concept:英语:Present Perfect Tense with since and for
 - from: word:PEP-8-2-English:U8:for
   to: concept:英语:for和since的用法
@@ -3768,17 +3768,17 @@
   to: concept:英语:现在完成时的时间状语
 - from: word:PEP-8-2-English:U8:for
   to: concept:英语:Present Perfect Tense with since and for
-- from: word:PEP-8-2-English:U8:rescue
+- from: word:PEP-8-2-English:U5:rescue
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:emergency
+- from: word:PEP-8-2-English:U5:emergency
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:injury
+- from: word:PEP-8-2-English:U2:injury
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:thankful
+- from: word:PEP-8-2-English:U3:thankful
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:community
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:disaster
+- from: word:PEP-8-2-English:U5:disaster
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:practical
   to: concept:英语:志愿者活动词汇
@@ -3788,17 +3788,17 @@
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:ordinary
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:hero
+- from: word:PEP-8-2-English:U5:hero
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:worth
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:aid
+- from: word:PEP-8-2-English:U2:aid
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:search
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:typhoon
+- from: word:PEP-8-2-English:U5:typhoon
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:earthquake
+- from: word:PEP-8-2-English:U5:earthquake
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:successful
   to: concept:英语:志愿者活动词汇
@@ -3812,27 +3812,27 @@
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:expression
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:culture
+- from: word:PEP-8-2-English:U6:culture
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:familiar
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:calligraphy
+- from: word:PEP-8-2-English:U1:calligraphy
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:talent
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:encourage
+- from: word:PEP-8-2-English:U1:encourage
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:organize
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:activity
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:hobby
+- from: word:PEP-8-2-English:U1:hobby
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:physical
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:stress
+- from: word:PEP-8-2-English:U1:stress
   to: concept:英语:志愿者活动词汇
-- from: word:PEP-8-2-English:U8:memory
+- from: word:PEP-8-2-English:U7:memory
   to: concept:英语:志愿者活动词汇
 - from: word:PEP-8-2-English:U8:concentration
   to: concept:英语:志愿者活动词汇
@@ -4484,7 +4484,7 @@
   to: concept:英语:描述人物外貌和性格的形容词
 - from: word:PEP-9-0-English:U4:helpful
   to: concept:英语:描述人物外貌和性格的形容词
-- from: word:PEP-9-0-English:U4:active
+- from: word:PEP-9-0-English:U1:active
   to: concept:英语:描述人物外貌和性格的形容词
 - from: word:PEP-9-0-English:U4:shy
   to: concept:英语:描述人物外貌和性格的形容词
@@ -4626,7 +4626,7 @@
   to: concept:英语:be made of used wood and glass
 - from: word:PEP-9-0-English:U5:clay
   to: concept:英语:be made of/from
-- from: word:PEP-9-0-English:U5:celebration
+- from: word:PEP-9-0-English:U2:celebration
   to: concept:英语:被动语态
 - from: word:PEP-9-0-English:U5:fold
   to: concept:英语:被动语态
@@ -4950,9 +4950,9 @@
   to: concept:英语:定语从句（关系代词that/who）
 - from: word:PEP-9-0-English:U9:unusual
   to: concept:英语:定语从句（关系代词that/who）
-- from: word:PEP-9-0-English:U9:instrument
+- from: word:PEP-9-0-English:U6:instrument
   to: concept:英语:定语从句（关系代词that/who）
-- from: word:PEP-9-0-English:U9:folk
+- from: word:PEP-9-0-English:U2:folk
   to: concept:英语:定语从句（关系代词that/who）
 - from: word:PEP-9-0-English:U9:erhu
   to: concept:英语:定语从句（关系代词that/who）
@@ -4978,7 +4978,7 @@
   to: concept:英语:定语从句（关系代词that/who）
 - from: word:PEP-9-0-English:U9:treasure
   to: concept:英语:定语从句（关系代词that/who）
-- from: word:PEP-9-0-English:U9:humorous
+- from: word:PEP-9-0-English:U4:humorous
   to: concept:英语:定语从句（关系代词that/who）
 - from: word:PEP-9-0-English:U9:experience
   to: concept:英语:定语从句（关系代词that/who）

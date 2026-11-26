@@ -5,6 +5,13 @@ const pageRange = z.tuple([z.number(), z.number()])
 // 抽取置信度(0~1),仅 OCR/AI 抽取类实体携带;政策见 skills/00-META.md §7
 const confidence = z.number().min(0).max(1).optional()
 
+// 受控词表（2026-11-25 全库 distinct 实测，无脏值）：subject = graph/entities/concepts 十科；
+// grade/term = 书级 front-matter（term '0'=全一册 仅九年级英语，'1'=上册，'2'=下册）。
+// 发现表外值修数据（kg-edit），不给 enum 加别名兜底（决策纪律 2026-10-03）。
+export const SUBJECTS = ['数学', '语文', '英语', '科学', '道德与法治', '历史', '地理', '生物', '物理', '化学'] as const
+export const GRADES = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
+export const TERMS = ['0', '1', '2'] as const
+
 export const WordSchema = z.object({
   id: z.string(),
   type: z.literal('Word'),
@@ -48,7 +55,7 @@ export const CharacterSchema = z.object({
 export const ConceptSchema = z.object({
   id: z.string(),
   type: z.literal('Concept'),
-  subject: z.string(),
+  subject: z.enum(SUBJECTS),
   title: z.string(),
   aliases: z.array(z.string()).optional(),
   explanation: z.string().optional(),
@@ -99,9 +106,9 @@ export const TextbookSchema = z.object({
   id: z.string(),
   type: z.literal('Textbook'),
   title: z.string(),
-  grade: z.string(),
-  term: z.string(),
-  subject: z.string(),
+  grade: z.enum(GRADES),
+  term: z.enum(TERMS),
+  subject: z.enum(SUBJECTS),
   publisher: z.string(),
   totalPages: z.number(),
   // 印刷页 → 扫描图片序号的偏移（图片页 = pageRange 里的印刷页 + imageOffset）。

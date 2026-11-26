@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import type { LoadedGraph } from './load.js'
+import { appendFailureLog } from './eval_failure_log.js'
 
 export interface StrengthGoldItem { from: string; to: string; fromTitle: string; toTitle: string; subject: string; verdict: 'hard' | 'soft' }
 
@@ -56,5 +57,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`保持率：${(r.keepRate * 100).toFixed(1)}%`)
   for (const x of r.regressed.slice(0, 5)) console.log(`  △ ${x.fromTitle} ⇐ ${x.toTitle}：金标 ${x.verdict}`)
   for (const x of r.missing.slice(0, 5)) console.log(`  △ 边缺失：${x.from} ⇐ ${x.to}`)
-  if (r.regressed.length || r.missing.length) process.exit(1)
+  if (r.regressed.length || r.missing.length) {
+    appendFailureLog(root, 'strength', [
+      ...r.regressed.map(x => ({ caseId: `${x.from}→${x.to}`, failures: [`strength 改判: 期望 ${x.verdict}`] })),
+      ...r.missing.map(x => ({ caseId: `missing:${x.from}→${x.to}`, failures: ['prerequisite 边消失'] })),
+    ])
+    process.exit(1)
+  }
 }

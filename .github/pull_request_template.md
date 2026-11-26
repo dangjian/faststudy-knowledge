@@ -8,7 +8,7 @@
 
 ## 检查清单
 
-- [ ] `pnpm kg:lint` **0 error**（22 条规则，含先修无环与页码必填）
+- [ ] `pnpm kg:lint` **0 error**（24 条规则，含先修无环与页码必填）
 - [ ] `pnpm kg:test` 全过
 - [ ] 动到既有关系边时，跑了对应金标：`kg:eval:covered` / `prereq` / `partof` / `type` / `mastery` / `strength`
 - [ ] 没有提交生成物（`dist/`、`demo/data/`、`demo/vendor/`、`node_modules/`）
