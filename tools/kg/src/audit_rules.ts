@@ -1,5 +1,5 @@
 // 必要性审计规则库（纯函数，零 IO 零副作用）：输入图谱与语料索引，输出 Finding[]。
-// 对标 同类实践 同类知识库 necessity audit（2026-11-24 上线），按教育域适配：
+// 按教育域适配（2026-11-24 引入）：
 //   R1 零实例类型 / R2 孤岛簇（内容可达性口径）/ R3 类型×消费面对账 / R4 统计快照 / R5 转抄嫌疑。
 // R6（缺失侧）不在此实现——已有 lint rule 22/25 + diag_gap.py 覆盖，audit 报告只引用对账。
 // 报告级工具：不阻断 CI、不改任何文件；数据修正一律走 kg-edit / kg-delta / kg-repair。
@@ -42,7 +42,7 @@ export function r1ZeroInstanceTypes(input: AuditInput): AuditFinding[] {
 // 口径：Concept→Concept 连通分量（prerequisite/related/part_of）≥2 概念，且整簇无任何
 // covered_by —— 簇内自洽成网但不可从教材内容触达。单点零边概念归 lint rule 7，不在此报。
 // （对 spec §5.2「按 subject 分组最大分量」的实现细化：本仓按节聚簇是常态结构，
-//   同类实践 最大分量语义会误报数百节级小簇；本口径与「每 Concept ≥1 covered_by」交付门禁同源。）
+//   通用最大分量语义会误报数百节级小簇；本口径与「每 Concept ≥1 covered_by」交付门禁同源。）
 export function r2Islands(input: AuditInput): AuditFinding[] {
   const conceptIds = new Set(input.g.entities.filter(e => e.type === 'Concept').map(e => e.id))
   const covered = new Set<string>()

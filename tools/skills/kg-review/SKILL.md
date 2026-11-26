@@ -67,7 +67,7 @@ pnpm --filter @faststudy/kg run build   # 产出 dist/stats.json
 
 ## 语义复核维度（程序化检查之外的 agent 人工复核清单）
 
-程序化 lint 全绿不等于图谱正确。以下维度逐书抽样复核（借鉴 同类知识库 kg-lint 的 reflect 层）：
+程序化 lint 全绿不等于图谱正确。以下维度逐书抽样复核：
 
 1. **实体分类合理性**——Concept 的 category 与 explanation 是否匹配
 2. **关系方向正确性**——prerequisite 端点是否写反（「拿掉 to，from 讲不通」判据）；part_of 是否该是反向

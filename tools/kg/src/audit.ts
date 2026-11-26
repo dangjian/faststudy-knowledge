@@ -1,4 +1,4 @@
-// kg:audit —— 必要性审计（报告级，不阻断）。对标 同类实践 `npm run audit`（2026-11-24）。
+// kg:audit —— 必要性审计（报告级，不阻断）。2026-11-24 引入。
 // 用法：pnpm kg:audit [--strict]；--strict 时存在 finding 即退出码 1（默认 exit 0）。
 // 输出：stdout 摘要 + state/quality/audit/audit-YYYYMMDD.md（gitignore 私有）。
 // R6（缺失侧）不做——lint rule 22/25 + diag_gap.py 已覆盖；本工具报告里引用对账即可。
