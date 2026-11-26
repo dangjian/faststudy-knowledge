@@ -65,6 +65,12 @@ pnpm kg:ask mindmap  <sectionId>    # 脑图聚合 JSON
   没有原文时不要补条目号——那属于伪造权威，比留空危害大得多。
 - **不要手改 `dist/` 或 `demo/data/`**，它们由 `kg:build` / `kg:demo` 生成。
 - **不要用行号冒充页码**。`pageRange` 只表示教材页号，扩展知识没有页码就留空。
+- **公开仓库零内部信息**：任何内部代号、内部系统或知识库名称、内网地址、仓库外绝对路径、
+  密钥与个人信息都不得进入本仓库——包括源码、注释、文档、提交信息和可访问历史。
+  从内部仓库同步时只搬 `git ls-files` 的跟踪文件，先跑 `bash tools/kg/scripts/check_open_source.sh`（含历史扫描）；
+  命中即清除，必要时改写历史并强推，不得因「已有先例」保留，也不要在清理提交信息里描述代号含义。
+  检查用的具体禁串清单只放本机 `.git/info/open-source-denylist`（git 不跟踪），**绝不能写进脚本、
+  文档或任何被跟踪文件**——拼接、拆字、编码后写进去同样属于泄露。
 
 ## 提交前必跑
 
@@ -72,6 +78,7 @@ pnpm kg:ask mindmap  <sectionId>    # 脑图聚合 JSON
 pnpm kg:lint    # 0 error 才可提交
 pnpm kg:test    # node --test，全部通过
 pnpm kg:build   # 重建 dist；若 graph/ 有变更，dist 必须同步重建（在线消费方依赖它）
+bash tools/kg/scripts/check_open_source.sh   # 开源门禁：跟踪文件 + 提交信息 + 历史，必须 PASS
 ```
 
 内容完整性诊断（输出缺失章节清单）：`python3 tools/kg/diag_gap.py`（仅标准库）。

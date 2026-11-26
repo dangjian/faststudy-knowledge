@@ -12,6 +12,36 @@ for pat in '/Users/' 'temp_processed_data' 'backend' 'porsche' 'dangyifan' '党�
   fi
 done
 
+# 内部代号清单只放本机、绝不入仓：.git/info/open-source-denylist（每行一条，# 开头为注释）。
+# 具体名称不得写进本脚本或任何被跟踪文件——否则检查脚本自身就成了泄露源。
+# 命中即视为开源事故：清除工作树、提交信息与可访问历史，不得因「已有先例」保留。
+DENYLIST="$(git rev-parse --git-dir)/info/open-source-denylist"
+extra=()
+if [ -f "$DENYLIST" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ''|'#'*) continue ;; esac
+    extra+=("$line")
+  done < "$DENYLIST"
+fi
+
+if [ "${#extra[@]}" -gt 0 ]; then
+  for pat in "${extra[@]}"; do
+    if git grep -in -e "$pat" -- . "$SELF"; then
+      echo "FAIL: 禁串命中 [$pat]"; fail=1
+    fi
+    msg=$(git log --format='%H %B' | grep -in -e "$pat" || true)
+    if [ -n "$msg" ]; then
+      echo "$msg" | head -20
+      echo "FAIL: 提交信息命中 [$pat]"; fail=1
+    fi
+    hist=$(git grep -Iin -e "$pat" $(git rev-list --all) -- 2>/dev/null || true)
+    if [ -n "$hist" ]; then
+      echo "$hist" | head -20
+      echo "FAIL: 历史文件命中 [$pat]"; fail=1
+    fi
+  done
+fi
+
 # LTAI：阿里云 AccessKey 形态（LTAI + ≥12 位字母数字）。
 # 不用裸子串——deltaId 等字段名大小写不敏感地含 "ltaid"，会误报。
 if git grep -inE 'LTAI[0-9A-Za-z]{12,}' -- . "$SELF" ; then
